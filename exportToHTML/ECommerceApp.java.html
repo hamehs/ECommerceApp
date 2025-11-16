@@ -1,0 +1,75 @@
+<html>
+<head>
+<title>ECommerceApp.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #2aacb8;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ECommerceApp.java</font>
+</center></td></tr></table>
+<pre><span class="s0">// Halah Hameed</span>
+<span class="s0">// Course: COP3330C</span>
+<span class="s0">// Programming Assignment 4</span>
+<span class="s0">// ECommerceApp - Main Application Module</span>
+
+<span class="s2">package </span><span class="s1">ecommerce</span><span class="s3">;</span>
+
+<span class="s2">import </span><span class="s1">product</span><span class="s3">.</span><span class="s1">Product</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">cart</span><span class="s3">.</span><span class="s1">ShoppingCart</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">cart</span><span class="s3">.</span><span class="s1">RegularPricingStrategy</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">cart</span><span class="s3">.</span><span class="s1">DiscountPricingStrategy</span><span class="s3">;</span>
+<span class="s2">import </span><span class="s1">cart</span><span class="s3">.</span><span class="s1">BulkDiscountPricingStrategy</span><span class="s3">;</span>
+
+<span class="s2">public class </span><span class="s1">ECommerceApp </span><span class="s3">{</span>
+    <span class="s2">public static void </span><span class="s1">main</span><span class="s3">(</span><span class="s1">String</span><span class="s3">[] </span><span class="s1">args</span><span class="s3">) {</span>
+        <span class="s0">// Standard discount percentage</span>
+        <span class="s2">final double </span><span class="s1">STANDARD_DISCOUNT </span><span class="s3">= </span><span class="s4">0.1</span><span class="s3">;  </span><span class="s0">// 10%</span>
+
+        <span class="s0">// Bulk discount settings</span>
+        <span class="s2">final int </span><span class="s1">BULK_MINIMUM_QTY </span><span class="s3">= </span><span class="s4">5</span><span class="s3">;</span>
+        <span class="s2">final double </span><span class="s1">BULK_DISCOUNT </span><span class="s3">= </span><span class="s4">0.2</span><span class="s3">;  </span><span class="s0">// 20%</span>
+
+        <span class="s0">// Create shopping carts with different strategies</span>
+        <span class="s1">ShoppingCart regularCart </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ShoppingCart</span><span class="s3">(</span><span class="s2">new </span><span class="s1">RegularPricingStrategy</span><span class="s3">());</span>
+        <span class="s1">ShoppingCart discountCart </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ShoppingCart</span><span class="s3">(</span><span class="s2">new </span><span class="s1">DiscountPricingStrategy</span><span class="s3">(</span><span class="s1">STANDARD_DISCOUNT</span><span class="s3">));</span>
+        <span class="s1">ShoppingCart bulkDiscountCart </span><span class="s3">= </span><span class="s2">new </span><span class="s1">ShoppingCart</span><span class="s3">(</span><span class="s2">new </span><span class="s1">BulkDiscountPricingStrategy</span><span class="s3">(</span><span class="s1">BULK_MINIMUM_QTY</span><span class="s3">, </span><span class="s1">BULK_DISCOUNT</span><span class="s3">));</span>
+
+        <span class="s0">// Create at least 5 products</span>
+        <span class="s1">Product p1 </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Product</span><span class="s3">(</span><span class="s5">&quot;Laptop&quot;</span><span class="s3">, </span><span class="s4">999.99</span><span class="s3">);</span>
+        <span class="s1">Product p2 </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Product</span><span class="s3">(</span><span class="s5">&quot;Mouse&quot;</span><span class="s3">, </span><span class="s4">25.99</span><span class="s3">);</span>
+        <span class="s1">Product p3 </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Product</span><span class="s3">(</span><span class="s5">&quot;Keyboard&quot;</span><span class="s3">, </span><span class="s4">59.99</span><span class="s3">);</span>
+        <span class="s1">Product p4 </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Product</span><span class="s3">(</span><span class="s5">&quot;Monitor&quot;</span><span class="s3">, </span><span class="s4">189.99</span><span class="s3">);</span>
+        <span class="s1">Product p5 </span><span class="s3">= </span><span class="s2">new </span><span class="s1">Product</span><span class="s3">(</span><span class="s5">&quot;Headphones&quot;</span><span class="s3">, </span><span class="s4">79.99</span><span class="s3">);</span>
+
+        <span class="s0">// Add all five products to each cart</span>
+        <span class="s1">Product</span><span class="s3">[] </span><span class="s1">allProducts </span><span class="s3">= {</span><span class="s1">p1</span><span class="s3">, </span><span class="s1">p2</span><span class="s3">, </span><span class="s1">p3</span><span class="s3">, </span><span class="s1">p4</span><span class="s3">, </span><span class="s1">p5</span><span class="s3">};</span>
+        <span class="s2">for </span><span class="s3">(</span><span class="s1">Product p </span><span class="s3">: </span><span class="s1">allProducts</span><span class="s3">) {</span>
+            <span class="s1">regularCart</span><span class="s3">.</span><span class="s1">addProduct</span><span class="s3">(</span><span class="s1">p</span><span class="s3">);</span>
+            <span class="s1">discountCart</span><span class="s3">.</span><span class="s1">addProduct</span><span class="s3">(</span><span class="s1">p</span><span class="s3">);</span>
+            <span class="s1">bulkDiscountCart</span><span class="s3">.</span><span class="s1">addProduct</span><span class="s3">(</span><span class="s1">p</span><span class="s3">);</span>
+        <span class="s3">}</span>
+
+        <span class="s0">// Display each cart to test the different pricing strategies</span>
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s5">&quot;Regular Pricing Strategy:&quot;</span><span class="s3">);</span>
+        <span class="s1">regularCart</span><span class="s3">.</span><span class="s1">displayCart</span><span class="s3">();</span>
+
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s5">&quot;</span><span class="s2">\n</span><span class="s5">Discount Pricing Strategy:&quot;</span><span class="s3">);</span>
+        <span class="s1">discountCart</span><span class="s3">.</span><span class="s1">displayCart</span><span class="s3">();</span>
+
+        <span class="s1">System</span><span class="s3">.</span><span class="s1">out</span><span class="s3">.</span><span class="s1">println</span><span class="s3">(</span><span class="s5">&quot;</span><span class="s2">\n</span><span class="s5">Bulk Discount Pricing Strategy:&quot;</span><span class="s3">);</span>
+        <span class="s1">bulkDiscountCart</span><span class="s3">.</span><span class="s1">displayCart</span><span class="s3">();</span>
+    <span class="s3">}</span>
+<span class="s3">}</span>
+</pre>
+</body>
+</html>
